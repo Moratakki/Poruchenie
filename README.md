@@ -12,28 +12,11 @@
 ## Стек
 
 - HTML5 + CSS3;
-- **Bootstrap 5.3.8**;
+- Bootstrap 5.3.8;
 - Bootstrap Icons 1.13.2;
 - чистый JavaScript;
 - localStorage для демо-данных.
 
-## Структура
-
-```text
-Poruchenie/
-├── index.html
-├── orders.html
-├── 404.html
-├── assets/
-│   ├── css/custom.css
-│   ├── js/data.js, app.js
-│   ├── img/
-│   └── vendor/       # Bootstrap 5.3.8, Bootstrap Icons
-├── README.md
-├── robots.txt
-├── sitemap.xml
-└── .nojekyll
-```
 
 ## Команда
 
