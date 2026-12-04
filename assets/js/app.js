@@ -73,7 +73,7 @@
     if (catBox) catBox.innerHTML = D.categories.map((c) => `<div class="col-6 col-md-3">
       <a class="category-card" href="orders.html?category=${c.id}">
         <span class="category-icon"><i class="bi bi-${c.icon}"></i></span>
-        <h3>${UI.esc(c.name)}</h3><small>${c.count} задач · от ${UI.money(c.from)}</small>
+        <h3>${UI.esc(c.name)}</h3><small>${c.count} задач, от ${UI.money(c.from)}</small>
       </a></div>`).join("");
     const ordersBox = document.getElementById("homeOrders");
     if (ordersBox) ordersBox.innerHTML = Store.orders().filter((o) => o.status === "new").slice(0, 6).map(orderCard).join("");
@@ -99,7 +99,7 @@
       const u = urgency.value === "today" ? 1.25 : urgency.value === "soon" ? 1.08 : 0.95;
       const low = Math.max(300, Math.round((c.from * v * u * 0.9) / 100) * 100);
       const high = Math.round((c.from * v * u * 1.3) / 100) * 100;
-      out.innerHTML = `${UI.money(low)} <span class="fs-6 text-secondary">— ${UI.money(high)}</span>`;
+      out.innerHTML = `${UI.money(low)} <span class="fs-6 text-secondary">– ${UI.money(high)}</span>`;
       if (cta) cta.href = `orders.html?create=1&category=${c.id}`;
     };
     [cat, volume, urgency].forEach((el) => el.addEventListener("change", update));
@@ -201,7 +201,7 @@
         <div class="col-6"><div class="border rounded p-2"><div class="small text-secondary">Откликов</div><div class="fw-bold">${o.responses}</div></div></div>
       </div>
       <div class="d-flex align-items-center gap-2 border-top pt-3"><img src="${UI.esc(o.client.avatar)}" class="avatar" alt="">
-      <div><div class="fw-semibold">${UI.esc(o.client.name)}</div><div class="small text-secondary">рейтинг ${o.client.rating} · ${o.client.orders} заказов</div></div></div>`;
+      <div><div class="fw-semibold">${UI.esc(o.client.name)}</div><div class="small text-secondary">рейтинг ${o.client.rating}, ${o.client.orders} заказов</div></div></div>`;
     document.getElementById("orderModalFooter").innerHTML = `<button class="btn btn-primary" type="button" id="showRespond">Откликнуться</button>`;
     const modal = UI.modal("orderModal"); modal.show();
     document.getElementById("showRespond").addEventListener("click", () => {
