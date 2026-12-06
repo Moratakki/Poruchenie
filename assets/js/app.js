@@ -56,9 +56,9 @@
           <h3 class="h6 fw-bold mb-2">${UI.esc(o.title)}</h3>
           <p class="text-secondary small flex-grow-1 mb-3">${UI.esc(o.desc.slice(0, 100))}${o.desc.length > 100 ? "…" : ""}</p>
           <div class="d-flex flex-wrap gap-2 order-meta mb-3">
-            <span>${UI.esc(o.remote ? "Удалённо" : o.district)},</span>
-            <span>${UI.esc(o.date)},</span>
-            <span>${o.responses} откл.</span>
+            <span><i class="bi bi-geo-alt me-1"></i>${UI.esc(o.remote ? "Удалённо" : o.district)}</span>
+            <span><i class="bi bi-clock me-1"></i>${UI.esc(o.date)}</span>
+            <span><i class="bi bi-chat-dots me-1"></i>${o.responses} откл.</span>
           </div>
           <div class="d-flex justify-content-between align-items-center border-top pt-3">
             <span class="order-price">${UI.money(o.budget)}</span>
